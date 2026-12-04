@@ -1,14 +1,12 @@
+#cloud-config
 autoinstall:
   version: 1
   locale: en_US
   keyboard:
-    layout: US
+    layout: us
   ssh:
     install-server: true
-    allow-pw: true
-    disable_root: true
-    ssh_quiet_keygen: true
-    allow_public_ssh_keys: true
+    allow-pw: false
   packages:
     - qemu-guest-agent
     - sudo
@@ -23,9 +21,8 @@ autoinstall:
     users:
       - name: kevin
         groups: [adm, sudo]
-        lock-passwd: false
+        lock-passwd: true
         sudo: ALL=(ALL) NOPASSWD:ALL
         shell: /bin/bash
-        passwd: {{ ssh_password }}
         ssh_authorized_keys:
           - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINLDA4sGdeUg76cd7SadQzkcyubd+6w4ARFIR0fALkrE dev-default

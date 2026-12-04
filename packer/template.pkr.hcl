@@ -36,7 +36,7 @@ source "proxmox-iso" "temp-VM1" {
     # local iso 
     boot_iso {
         type = "scsi"
-        iso_file = "local:iso/ubuntu-26.04-live-server-amd64.iso"
+        iso_file = "local:iso/ubuntu-26.04.1-live-server-amd64.iso"
         unmount = true
     }
 
@@ -46,7 +46,7 @@ source "proxmox-iso" "temp-VM1" {
 
     disks {
         disk_size = "20G"
-        format = "qcow2"
+        format = "raw"
         storage_pool = "local-lvm"
         type = "scsi"
     }
@@ -65,11 +65,10 @@ source "proxmox-iso" "temp-VM1" {
     cloud_init_storage_pool = "local-lvm"
 
     boot_command = [
-        "<esc><wait><esc><wait>",
-        "<f6><wait><esc><wait>",
-        "<bs><bs><bs><bs><bs>",
-        "autoinstall ds=nocloud-net;s=http://{{ .HTTPIP }}:{{ .HTTPPort }}/",
-        "--- <enter>"
+        "e<wait>",
+        "<down><down><down><end>",
+        " autoinstall ds=nocloud\\;s=http://{{ .HTTPIP }}:{{ .HTTPPort }}/",
+        "<F10>"
     ]
 
     http_directory = "http"
