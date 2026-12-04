@@ -1,50 +1,10 @@
-# ============================================================
-# Terraform .gitignore
-# Rule of thumb: commit code, commit the lock file, ignore
-# everything Terraform can regenerate or that holds secrets.
-# ============================================================
-
-# --- Working directory: downloaded providers + modules ---
-# Large, machine-specific, recreated by `terraform init`.
+# Terraform 
 .terraform/
-
-# --- Dependency lock file ---
-# DO NOT ignore .terraform.lock.hcl. It pins provider versions/checksums
-# so everyone gets the same providers. It is intentionally not listed here.
-
-# --- State files ---
-# State maps your config to real infrastructure and can contain secrets.
-# Never commit it. Use a remote backend for anything beyond learning.
+*.tfvars
 *.tfstate
 *.tfstate.*
-terraform.tfstate.d/
-.terraform.tfstate.lock.info
 
-# --- Plan output and crash logs ---
-*.tfplan
-*.plan
-crash.log
-crash.*.log
+# Packer
+*.pkrvars.*
 
-# --- Variable files ---
-# Your credentials.auto.tfvars matches this; keep secrets out of git.
-# Committed examples (terraform.tfvars.example) do NOT match these patterns.
-*.tfvars
-*.tfvars.json
-
-# --- Local override files ---
-# Handy for experimenting locally, but not meant to be shared.
-override.tf
-override.tf.json
-*_override.tf
-*_override.tf.json
-
-# --- Terraform CLI config, if kept in a repo ---
-.terraformrc
-terraform.rc
-
-# --- Editor / OS noise ---
-.DS_Store
-Thumbs.db
-*.swp
-*~
+# Ansible
