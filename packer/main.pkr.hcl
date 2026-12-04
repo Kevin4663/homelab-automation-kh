@@ -1,4 +1,4 @@
-source "proxmox-iso" "temp-VM1" {
+source "proxmox-iso" "Ubuntu-VM" {
   proxmox_url              = local.proxmox_url
   username                 = local.proxmox_username
   token                    = local.proxmox_token
@@ -6,7 +6,7 @@ source "proxmox-iso" "temp-VM1" {
 
   node                 = "kh313prox"
   vm_id                = "901"
-  vm_name              = "temp-vm1"
+  vm_name              = "Ubuntu-26.04.1"
   template_description = "Ubuntu Test VM"
 
   # local iso 
@@ -60,5 +60,5 @@ source "proxmox-iso" "temp-VM1" {
 }
 
 build {
-  sources = ["source.proxmox-iso.temp-VM1"]
+  sources = ["source.proxmox-iso.Ubuntu-VM"]
 }
