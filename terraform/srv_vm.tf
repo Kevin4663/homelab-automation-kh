@@ -43,9 +43,7 @@ resource "proxmox_virtual_environment_vm" "dev-server-1" {
   initialization {
     user_account {
       username = "kevin"
-      keys = [
-        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAxASR/qgE2h+bY6s6NK9iToEzFnifaNc+7ecScGdXwd kevin",
-      ]
+      keys = local.container_ssh_public_keys
     }
 
     ip_config {
