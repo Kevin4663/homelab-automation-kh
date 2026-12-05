@@ -5,7 +5,7 @@ terraform {
       version = "0.125.1"
     }
   }
-  required_version = "1.17.2"
+  required_version = "1.17.3"
 }
 
 variable "proxmox_api_url" {
@@ -20,6 +20,10 @@ variable "terraform_proxmox_api_token_id" {
 variable "terraform_proxmox_api_token_secret" {
   type        = string
   sensitive   = true
+}
+
+variable "proxmox_node_name" {
+  type = string
 }
 
 variable "agent_enabled" {
@@ -38,6 +42,7 @@ variable "additional_lxc_ssh_public_keys" {
 
 locals {
   container_ssh_public_keys = concat([var.srv_lxc_ssh_public_key], var.additional_lxc_ssh_public_keys)
+  node_name = var.proxmox_node_name
 }
 
 provider "proxmox" {
