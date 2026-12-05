@@ -20,6 +20,6 @@ terraform -chdir="$TF_DIR" plan -input=false
 read -r -p "Press Enter to continue..."
 
 echo "TF APPLY"
-terraform -chdir="$TF_DIR" apply -auto-approve
+terraform -chdir="$TF_DIR" apply
 read -r -p "Press Enter to continue..."
 
