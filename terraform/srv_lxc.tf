@@ -1,4 +1,4 @@
-resource "proxmox_virtual_environment_container" "lxc-iac" {
+resource "proxmox_virtual_environment_container" "lxc-iac-1" {
   node_name = "kh313prox"
   vm_id = 1000
 
@@ -33,6 +33,10 @@ resource "proxmox_virtual_environment_container" "lxc-iac" {
   initialization {
     hostname = "srv-iac-control-1"
 
+    user_account {
+      keys = local.container_ssh_public_keys
+    }
+
     ip_config {
       ipv4 {
         address = "dhcp"
@@ -41,7 +45,7 @@ resource "proxmox_virtual_environment_container" "lxc-iac" {
   }
 }
 
-resource "proxmox_virtual_environment_container" "lxc-tailscale" {
+resource "proxmox_virtual_environment_container" "lxc-tailscale-1" {
   node_name = "kh313prox"
   vm_id = 1001
 
@@ -76,6 +80,10 @@ resource "proxmox_virtual_environment_container" "lxc-tailscale" {
   initialization {
     hostname = "srv-tailscale-1"
 
+    user_account {
+      keys = local.container_ssh_public_keys
+    }
+
     ip_config {
       ipv4 {
         address = "dhcp"
@@ -84,7 +92,7 @@ resource "proxmox_virtual_environment_container" "lxc-tailscale" {
   }
 }
 
-resource "proxmox_virtual_environment_container" "lxc-crafty" {
+resource "proxmox_virtual_environment_container" "lxc-crafty-1" {
   node_name = "kh313prox"
   vm_id = 1002
 
@@ -118,6 +126,10 @@ resource "proxmox_virtual_environment_container" "lxc-crafty" {
 
   initialization {
     hostname = "srv-crafty-1"
+
+    user_account {
+      keys = local.container_ssh_public_keys
+    }
 
     ip_config {
       ipv4 {

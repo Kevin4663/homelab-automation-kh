@@ -27,6 +27,19 @@ variable "agent_enabled" {
   default     = false
 }
 
+variable "srv_lxc_ssh_public_key" {
+  type = string
+}
+
+variable "additional_lxc_ssh_public_keys" {
+  type    = list(string)
+  default = []
+}
+
+locals {
+  container_ssh_public_keys = concat([var.srv_lxc_ssh_public_key], var.additional_lxc_ssh_public_keys)
+}
+
 provider "proxmox" {
   endpoint  = var.proxmox_api_url
   api_token = "${var.terraform_proxmox_api_token_id}=${var.terraform_proxmox_api_token_secret}"

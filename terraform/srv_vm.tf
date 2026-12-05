@@ -1,4 +1,4 @@
-resource "proxmox_virtual_environment_vm" "vm" {
+resource "proxmox_virtual_environment_vm" "dev-server-1" {
   name = "dev-server-1"
   node_name = "kh313prox"
   vm_id = 999

@@ -1,0 +1,15 @@
+- name: Install basic development tools
+  hosts: devservers
+  become: true
+
+  tasks:
+    - name: Install development packages
+      ansible.builtin.apt:
+        name:
+          - qemu-guest-agent
+          - git
+          - build-essential
+          - curl
+        state: present
+        update_cache: true
+        cache_valid_time: 3600
