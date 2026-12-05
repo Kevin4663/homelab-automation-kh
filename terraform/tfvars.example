@@ -1,0 +1,11 @@
+proxmox_api_url                    = "https://<proxmox-host>:8006/api2/json"
+terraform_proxmox_api_token_id     = "<user>@pam!<token-name>"
+terraform_proxmox_api_token_secret = "<your-token-secret>"
+proxmox_node_name                  = "<your-node-name>>"
+
+srv_lxc_ssh_public_key             = "ssh-ed25519 <public-key> <comment>"
+
+
+# Optional settings
+additional_lxc_ssh_public_keys     = []
+agent_enabled                      = true
