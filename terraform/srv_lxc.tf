@@ -18,12 +18,12 @@ resource "proxmox_virtual_environment_container" "lxc-iac-1" {
 
   memory {
     dedicated = 1024
-    swap = 1024
+    swap = 512
   }
   
   disk {
     datastore_id = "local-lvm"
-    size = 16
+    size = 8
   }
 
   network_interface {
@@ -65,12 +65,12 @@ resource "proxmox_virtual_environment_container" "lxc-tailscale-1" {
 
   memory {
     dedicated = 1024
-    swap = 1024
+    swap = 512
   }
   
   disk {
     datastore_id = "local-lvm"
-    size = 16
+    size = 8
   }
 
   network_interface {

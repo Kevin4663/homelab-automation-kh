@@ -32,8 +32,8 @@ targets are a snapshot and must be updated if the managed resources change.
 A later `terraform apply` can recreate resources still in the configuration.
 
 ### ansible Commands
-
-
+ansible devservers -m ping --user=kevin
+ansible-playbook dev_onboard.yml --user=kevin
 
 
 ## VM_ID RANGES
