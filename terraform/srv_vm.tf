@@ -1,25 +1,25 @@
 resource "proxmox_virtual_environment_vm" "vm" {
-  name      = "temp-vm"
+  name = "dev-server-1"
   node_name = "kh313prox"
-  vm_id     = local.next_available_vm_id
+  vm_id = 999
 
   clone {
-    vm_id = 900
+    vm_id = 9000
     full  = true
   }
 
   cpu {
-    cores = 1
+    cores = 4
   }
 
   memory {
-    dedicated = 1024
+    dedicated = 8192
   }
 
   disk {
     datastore_id = "local-lvm"
-    interface    = "scsi0"
-    size         = 16
+    interface = "scsi0"
+    size = 200
   }
 
   network_device {
@@ -35,13 +35,6 @@ resource "proxmox_virtual_environment_vm" "vm" {
       ipv4 {
         address = "dhcp"
       }
-    }
-  }
-
-  lifecycle {
-    precondition {
-      condition     = local.next_available_vm_id != null
-      error_message = "No available Proxmox VM IDs remain in the configured range ${local.VM_MIN}-${local.VM_MAX}."
     }
   }
 }

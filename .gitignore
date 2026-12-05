@@ -4,7 +4,4 @@
 *.tfstate
 *.tfstate.*
 
-# Packer
-*.pkrvars.*
-
 # Ansible
