@@ -24,3 +24,25 @@
       owner: root
       group: root
       mode: 0440
+
+- name: Install basic tools
+  hosts: devservers
+  become: true
+
+  tasks:
+    - name: Install development packages
+      ansible.builtin.apt:
+        name:
+          - qemu-guest-agent
+          - git
+          - build-essential
+          - curl
+          - fish
+          - pipx
+          - terraform
+          - unzip
+          - zip
+
+        state: present
+        update_cache: true
+        cache_valid_time: 3600
